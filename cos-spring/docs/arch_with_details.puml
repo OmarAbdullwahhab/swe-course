@@ -1,0 +1,55 @@
+@startuml Cafeteria Ordering System - Layered Architecture with Spring MVC
+!define AWSPUML https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/v14.0/dist
+
+skinparam backgroundColor #FEFEFE
+skinparam componentStyle uml2
+
+
+
+package "Presentation Layer" {
+    component [Spring Controller] as SpringController
+    component [View (JSP/Thymeleaf)] as View
+}
+
+package "Business Logic Layer" {
+    component [Order Service] as OrderService
+    component [Menu Service] as MenuService
+    component [Payment Service] as PaymentService
+    component [User Service] as UserService
+}
+
+package "Persistence/Data Access Layer" {
+    component [Order Repository] as OrderRepository
+    component [Menu Repository] as MenuRepository
+    component [User Repository] as UserRepository
+}
+
+package "Data Layer" {
+    database "PostgreSQL DB" as DB
+}
+
+package "External Services" {
+    component [Payroll System] as PayrollSystem
+    component [Inventory System] as InventoryService
+}
+
+
+SpringController --> View
+
+SpringController --> OrderService
+SpringController --> MenuService
+SpringController --> UserService
+
+OrderService --> PaymentService
+OrderService --> OrderRepository
+MenuService --> MenuRepository
+UserService --> UserRepository
+
+OrderRepository --> DB
+MenuRepository --> DB
+UserRepository --> DB
+
+PaymentService --> PayrollSystem
+OrderService --> InventoryService
+
+@enduml

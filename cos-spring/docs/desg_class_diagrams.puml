@@ -1,0 +1,99 @@
+@startuml Cafeteria Ordering System - Class Diagram
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+title Cafeteria Ordering System - Domain Model Class Diagram
+
+class Patron {
+    - patronId: String
+    - name: String
+    - email: String
+    - payrollDeductionEnabled: boolean
+    + orderMeal(): Order
+    + changeMealOrder(): void
+    + cancelMealOrder(): void
+    + viewMenu(): Menu
+    + registerForPayrollDeduction(): void
+    + unregisterForPayrollDeduction(): void
+    + manageMealSubscription(): void
+}
+
+
+
+class MenuItem {
+    - itemId: String
+    - name: String
+    - description: String
+    - price: double
+    - available: boolean
+}
+
+class MenuManager {
+    - managerId: String
+    - name: String
+    + createMenu(): Menu
+    + modifyMenu(): void
+    + deleteMenu(): void
+    + archiveMenus(): void
+    + defineMealSpecial(): void
+}
+
+class Order {
+    - orderId: String
+    - patron: Patron
+    - items: List<MenuItem>
+    - orderDate: Date
+    - status: String
+    - totalPrice: double
+}
+
+class CafeteriaStaff {
+    - staffId: String
+    - name: String
+    - role: String
+    + prepareMeal(): void
+    + generatePaymentRequest(): PaymentRequest
+    + requestMealDelivery(): void
+    + generateSystemReport(): Report
+}
+
+class PaymentRequest {
+    - requestId: String
+    - amount: double
+    - patron: Patron
+    - createdDate: Date
+    - status: String
+}
+
+class MealDeliverer {
+    - delivererId: String
+    - name: String
+    + recordMealDelivery(): void
+    + printDeliveryInstructions(): void
+}
+
+class MealSubscription {
+    - subscriptionId: String
+    - patron: Patron
+    - startDate: Date
+    - endDate: Date
+    - frequency: String
+}
+
+class Report {
+    - reportId: String
+    - generatedDate: Date
+    - content: String
+    - type: String
+}
+
+Patron "1" --> "*" Order: places
+Order "1" --> "*" MenuItem: contains
+MenuManager --> Menu: manages
+CafeteriaStaff --> PaymentRequest: generates
+CafeteriaStaff --> Report: generates
+MealDeliverer --> Order: delivers
+Patron "1" --> "0..1" MealSubscription: has
+Patron "1" --> "*" PaymentRequest: associated with
+
+@enduml

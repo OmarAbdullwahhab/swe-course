@@ -1,0 +1,58 @@
+@startuml Cafeteria Ordering System - Layered Architecture
+!define AWSPUML https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/v14.0/dist
+
+
+skinparam backgroundColor #FEFEFE
+skinparam componentStyle uml2
+
+package "Presentation Layer" {
+    component [Web UI] as WebUI
+    component [Mobile App] as MobileApp
+}
+
+package "API Layer" {
+    component [REST Controller] as RestController
+}
+
+package "Business Logic Layer" {
+    component [Order Service] as OrderService
+    component [Menu Service] as MenuService
+    component [Payment Service] as PaymentService
+    component [User Service] as UserService
+}
+
+package "Persistence Layer" {
+    component [Order Repository] as OrderRepository
+    component [Menu Repository] as MenuRepository
+    component [User Repository] as UserRepository
+}
+
+package "Data Layer" {
+    database "PostgreSQL DB" as DB
+}
+
+package "External Services" {
+    component [Payment Gateway] as PaymentGateway
+    component [Email Service] as EmailService
+}
+
+WebUI --> RestController
+MobileApp --> RestController
+
+RestController --> OrderService
+RestController --> MenuService
+RestController --> UserService
+
+OrderService --> PaymentService
+OrderService --> OrderRepository
+MenuService --> MenuRepository
+UserService --> UserRepository
+
+OrderRepository --> DB
+MenuRepository --> DB
+UserRepository --> DB
+
+PaymentService --> PaymentGateway
+OrderService --> EmailService
+
+@enduml

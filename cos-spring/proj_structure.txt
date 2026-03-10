@@ -1,0 +1,184 @@
+.
+├── docs
+│ ├── arch_uml.puml
+│ ├── arch_c4_container.puml
+│ ├── arch_c4_context.puml
+│ ├── arch_c4_container2.puml
+│ ├── arch_c4_component.puml
+│ ├── arch_c4_component2.puml
+│ ├── arch_c4_component3.puml
+│ ├── arch_with_details.puml
+│ ├── explaint.txt
+│ ├── desg_class_diagrams.puml
+│ ├── readme.txt
+│ ├── readme2.txt
+│ └── desg_class_diagrams2.puml
+├── pom.xml
+├── cos-core
+│ ├── src
+│ │ ├── main
+│ │ │ ├── resources
+│ │ │ └── java
+│ │ │     └── com
+│ │ │         └── swe
+│ │ │             └── cos
+│ │ │                 ├── package-info.java
+│ │ │                 ├── domain
+│ │ │                 │ ├── package-info.java
+│ │ │                 │ ├── exceptions
+│ │ │                 │ │ ├── DomainEntityNotFoundException.java
+│ │ │                 │ │ ├── NoPendingOrdersException.java
+│ │ │                 │ │ └── InvalidStatusException.java
+│ │ │                 │ ├── entities
+│ │ │                 │ │ ├── package-info.java
+│ │ │                 │ │ ├── BaseEntity.java
+│ │ │                 │ │ ├── User.java
+│ │ │                 │ │ ├── MenuItem.java
+│ │ │                 │ │ ├── Location.java
+│ │ │                 │ │ ├── PaymentRequest.java
+│ │ │                 │ │ └── MealOrder.java
+│ │ │                 │ ├── enums
+│ │ │                 │ │ ├── RequestStatus.java
+│ │ │                 │ │ ├── package-info.java
+│ │ │                 │ │ ├── UserType.java
+│ │ │                 │ │ └── OrderStatus.java
+│ │ │                 │ ├── services
+│ │ │                 │ │ ├── UserService.java
+│ │ │                 │ │ ├── PayrollService.java
+│ │ │                 │ │ ├── HashingService.java
+│ │ │                 │ │ ├── AbstractService.java
+│ │ │                 │ │ ├── MealOrderService.java
+│ │ │                 │ │ ├── PaymentRequestService.java
+│ │ │                 │ │ └── impl
+│ │ │                 │ │     ├── HashingServiceImpl.java
+│ │ │                 │ │     ├── UserServiceImpl.java
+│ │ │                 │ │     ├── AbstractServiceImpl.java
+│ │ │                 │ │     ├── PaymentRequestServiceImpl.java
+│ │ │                 │ │     └── MealOrderServiceImpl.java
+│ │ │                 │ └── repository
+│ │ │                 │     ├── PaymentRequestRepository.java
+│ │ │                 │     ├── LocationRepository.java
+│ │ │                 │     ├── MenuItemRepository.java
+│ │ │                 │     ├── MealOrderRepository.java
+│ │ │                 │     ├── AbstractRepository.java
+│ │ │                 │     └── UserRepository.java
+│ │ │                 └── CosCoreConfig.java
+│ │ └── test
+│ │     ├── resources
+│ │     └── java
+│ │         └── com
+│ │             └── swe
+│ │                 └── cos
+│ │                     ├── package-info.java
+│ │                     └── domain
+│ │                         ├── package-info.java
+│ │                         ├── entities
+│ │                         │ └── MealOrderTest.java
+│ │                         └── services
+│ │                             ├── MealOrderServiceTest.java
+│ │                             └── PaymentRequestServiceTest.java
+│ └── pom.xml
+├── cos-infrastructure
+│ ├── src
+│ │ ├── main
+│ │ │ ├── resources
+│ │ │ └── java
+│ │ │     └── com
+│ │ │         └── swe
+│ │ │             └── cos
+│ │ │                 └── infra
+│ │ │                     ├── package-info.java
+│ │ │                     ├── persistence
+│ │ │                     │ ├── package-info.java
+│ │ │                     │ └── repository
+│ │ │                     │     ├── LocationJpaRepository.java
+│ │ │                     │     ├── MealOrderJpaRepository.java
+│ │ │                     │     ├── MenuItemJpaRepository.java
+│ │ │                     │     ├── package-info.java
+│ │ │                     │     ├── PaymentRequestJpaRepository.java
+│ │ │                     │     └── UserJpaRepository.java
+│ │ │                     ├── CosInfraConfig.java
+│ │ │                     └── externalsystems
+│ │ │                         ├── package-info.java
+│ │ │                         └── PayrollServiceImpl.java
+│ │ └── test
+│ │     └── java
+│ └── pom.xml
+├── cos-web
+│ ├── src
+│ │ ├── test
+│ │ │ ├── java
+│ │ │ └── resources
+│ │ └── main
+│ │     ├── java
+│ │     │ └── com
+│ │     │     └── swe
+│ │     │         └── cos
+│ │     │             └── web
+│ │     │                 ├── CosWebApplication.java
+│ │     │                 ├── config
+│ │     │                 │ ├── UserSeeding.java
+│ │     │                 │ ├── CosAuthentication.java
+│ │     │                 │ ├── CosAuthority.java
+│ │     │                 │ ├── CosSecurityConfig.java
+│ │     │                 │ ├── CosSecurityUser.java
+│ │     │                 │ ├── CsrfControllerAdvice.java
+│ │     │                 │ └── CosAuthService.java
+│ │     │                 ├── viewmodels
+│ │     │                 │ ├── AbstractVM.java
+│ │     │                 │ ├── MenuItemVM.java
+│ │     │                 │ ├── PaymentRequestVM.java
+│ │     │                 │ └── MealOrderVM.java
+│ │     │                 ├── controllers
+│ │     │                 │ ├── MenuItemController.java
+│ │     │                 │ ├── ControllerBase.java
+│ │     │                 │ ├── LocationController.java
+│ │     │                 │ ├── UserController.java
+│ │     │                 │ ├── MealOrderController.java
+│ │     │                 │ ├── PaymentRequestController.java
+│ │     │                 │ ├── MainController.java
+│ │     │                 │ └── TicketController.java
+│ │     │                 └── utils
+│ │     │                     ├── LocalDateTimeUtils.java
+│ │     │                     └── ViewSecurityUtils.java
+│ │     ├── resources
+│ │     │ ├── static
+│ │     │ │ ├── i
+│ │     │ │ ├── js
+│ │     │ │ │ ├── bootstrap.bundle.min.js
+│ │     │ │ │ ├── bootstrap.bundle.min.js.map
+│ │     │ │ │ └── scripts.js
+│ │     │ │ └── css
+│ │     │ │     ├── bootstrap.min.css
+│ │     │ │     ├── bootstrap.min.css.map
+│ │     │ │     └── style.css
+│ │     │ ├── application.properties
+│ │     │ └── templates
+│ │     └── jte
+│ │         ├── Login.jte
+│ │         ├── locations
+│ │         │ ├── Edit.jte
+│ │         │ └── List.jte
+│ │         ├── menuitems
+│ │         │ ├── Edit.jte
+│ │         │ └── List.jte
+│ │         ├── orders
+│ │         │ ├── Edit.jte
+│ │         │ └── List.jte
+│ │         ├── users
+│ │         │ ├── Edit.jte
+│ │         │ └── List.jte
+│ │         ├── requests
+│ │         │ ├── Edit.jte
+│ │         │ └── List.jte
+│ │         ├── Dashboard.jte
+│ │         ├── Layout.jte
+│ │         └── tickets
+│ │             ├── List.jte
+│ │             └── Edit.jte
+│ ├── pom.xml
+│ ├── cos_db.trace.db
+│ └── cos_db.mv.db
+└── proj_structure.txt
+
+67 directories, 115 files

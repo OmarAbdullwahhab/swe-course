@@ -1,0 +1,29 @@
+// filepath: /home/software/SWE_COURSE/proj_code/arch_c4_container2.puml
+@startuml Cafeteria Ordering System - C4 Model
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title Cafeteria Ordering System - C4 Container Diagram
+
+Person(patron, "Patron", "Orders and pays for meals")
+Person(manager, "Menu Manager", "Manages the cafeteria menu")
+Person(staff, "Staff", "Prepares meals")
+Person(delivery, "Delivery Person", "Delivers meals to patron locations")
+
+System_Boundary(cafeteria_system, "Cafeteria Ordering System") {
+    Container(app, "Web Application", "Spring Boot MVC", "Provides ordering interface and handles business logic")
+    Container(db, "Database", "PostgreSQL", "Stores orders, menus, users")
+}
+
+System_Ext(payroll, "Payroll System", "Processes payments")
+System_Ext(inventory, "Inventory System", "Manages stock")
+
+Rel(patron, app, "Orders and pays", "HTTP/HTTPS")
+Rel(manager, app, "Manages menu", "HTTP/HTTPS")
+Rel(staff, app, "Prepares orders", "HTTP/HTTPS")
+Rel(delivery, app, "Delivers orders", "HTTP/HTTPS")
+Rel(app, db, "Reads/Writes", "SQL")
+Rel(app, payroll, "Submits payments", "API")
+Rel(app, inventory, "Updates inventory", "API")
+
+@enduml

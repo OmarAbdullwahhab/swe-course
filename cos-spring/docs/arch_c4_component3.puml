@@ -1,0 +1,47 @@
+// filepath: /home/software/SWE_COURSE/proj_code/arch_c4_component3.puml
+@startuml Cafeteria Ordering System - C4 Component Diagram
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+title Cafeteria Ordering System - C4 Component Diagram (Web Application)
+
+Person(user, "User", "COS Users")
+
+Container_Boundary(webapp, "Web Application") {
+    Component(controller, "Spring Controller", "Spring MVC", "Handles HTTP requests and routes to services")
+    Component(view, "View Layer", "JSP/Thymeleaf", "Renders user interface")
+    
+    Component(orderService, "Order Service", "Spring Service", "Manages order creation and processing")
+    Component(menuService, "Menu Service", "Spring Service", "Manages menu items and pricing")
+    Component(userService, "User Service", "Spring Service", "Manages user accounts and authentication")
+    Component(paymentService, "Payment Service", "Spring Service", "Handles payment processing")
+    
+    Component(orderRepo, "Order Repository", "Spring Data JPA", "Persists and retrieves orders")
+    Component(menuRepo, "Menu Repository", "Spring Data JPA", "Persists and retrieves menu data")
+    Component(userRepo, "User Repository", "Spring Data JPA", "Persists and retrieves user data")
+}
+
+System_Ext(database, "PostgreSQL Database", "Stores orders, menus, users")
+System_Ext(payroll, "Payroll System", "Processes payments")
+System_Ext(inventory, "Inventory System", "Manages stock")
+
+Rel(user, controller, "Uses [HTTP]")
+Rel(user,view, "Views [HTTP]")
+Rel(controller, view, "Renders")
+Rel(controller, orderService, "Uses")
+Rel(controller, menuService, "Uses")
+Rel(controller, userService, "Uses")
+
+Rel(orderService, paymentService, "Uses")
+Rel(orderService, orderRepo, "Uses")
+Rel(menuService, menuRepo, "Uses")
+Rel(userService, userRepo, "Uses")
+
+Rel(orderRepo, database, "SQL")
+Rel(menuRepo, database, "SQL")
+Rel(userRepo, database, "SQL")
+
+Rel(paymentService, payroll, "API")
+Rel(menuService, inventory, "API")
+
+@enduml

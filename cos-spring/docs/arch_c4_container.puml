@@ -1,0 +1,24 @@
+@startuml Cafeteria Ordering System - C4 Model
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title Cafeteria Ordering System - C4 Container Diagram
+
+Person(user, "User", "A cafeteria customer")
+
+System_Boundary(cafeteria_system, "Cafeteria Ordering System") {
+    Container(web_ui, "Web Application", "Spring MVC", "Provides ordering interface")
+    Container(backend_api, "Backend API", "Spring Boot", "Handles business logic")
+    Container(db, "Database", "PostgreSQL", "Stores orders, menus, users")
+}
+
+System_Ext(payroll, "Payroll System", "Processes payments")
+System_Ext(inventory, "Inventory System", "Manages stock")
+
+Rel(user, web_ui, "Uses", "HTTP/HTTPS")
+Rel(web_ui, backend_api, "Makes API calls", "REST")
+Rel(backend_api, db, "Reads/Writes", "SQL")
+Rel(backend_api, payroll, "Submits payments", "API")
+Rel(backend_api, inventory, "Updates inventory", "API")
+
+@enduml

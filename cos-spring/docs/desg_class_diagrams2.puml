@@ -1,0 +1,60 @@
+@startuml
+' Consolidated user model: replace CafeteriaStaff, Patron, MenuManager, MealDeliverer
+enum UserType {
+    CAFETERIA_STAFF
+    PATRON
+    MENU_MANAGER
+    MEAL_DELIVERER
+}
+
+class User {
+    -userId: String
+    -name: String
+    -email: String
+    -type: UserType,
+    -password: String,
+    -passwordSalt : String
+}
+
+class MenuItem {
+    - itemId: String
+    - name: String
+    - description: String
+    - price: double
+    - available: boolean
+}
+class Order {
+    - orderId: String
+    - patron: Patron
+    - items: List<MenuItem>
+    - orderDate: Date
+    - status: String
+    - totalPrice: double
+}
+
+class PaymentRequest {
+    - requestId: String
+    - amount: double
+    - patron: Patron
+    - createdDate: Date
+    - status: String
+}
+class Report {
+    - reportId: String
+    - generatedDate: Date
+    - content: String
+    - type: String
+}
+
+' Replace associations to the four separate user classes with associations to User
+
+
+User "1" --> "*" Order: places
+Order "1" --> "*" MenuItem: contains
+User --> MenuItem: manages
+User --> PaymentRequest: generates
+User --> Report: generates
+User "1" -- "*" Order : delivers
+User "1" --> "*" PaymentRequest: associated with
+
+@enduml

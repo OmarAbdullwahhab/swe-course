@@ -1,0 +1,4 @@
+
+ --> Domain Driven Design --> Detailed Design
+ --> Clean Architecture --> Principles
+

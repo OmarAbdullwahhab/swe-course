@@ -1,0 +1,25 @@
+// filepath: /home/software/SWE_COURSE/proj_code/arch_c4_context.puml
+@startuml Cafeteria Ordering System - C4 Model
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title Cafeteria Ordering System - C4 Context Diagram
+
+Person(patron, "Patron", "Orders and pays for meals")
+Person(menu_manager, "Menu Manager", "Edits menus for the cafeteria")
+Person(staff, "Staff", "Prepares meals")
+Person(delivery_man, "Delivery Man", "Delivers meals to patron locations")
+
+System(cafeteria_system, "Cafeteria Ordering System", "Enables patrons to order meals, managers to manage menus, and staff to prepare and deliver orders")
+
+System_Ext(payroll, "Payroll System", "Processes payments")
+System_Ext(inventory, "Inventory System", "Manages stock")
+
+Rel(patron, cafeteria_system, "Orders and pays for meals", "")
+Rel(menu_manager, cafeteria_system, "Manages menus", "")
+Rel(staff, cafeteria_system, "Views orders to prepare", "")
+Rel(delivery_man, cafeteria_system, "Views delivery orders", "")
+Rel(cafeteria_system, payroll, "Submits payments", "")
+Rel(cafeteria_system, inventory, "Updates inventory", "")
+
+@enduml
